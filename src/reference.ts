@@ -1,9 +1,9 @@
 /**
  * A yardstick for the loop: npm run reference -- --provider anthropic
  *
- * The baseline plus one sentence written by a person, scored on both halves. It was
- * written after the first run, from the training failures, and the loop never sees
- * it. It answers one question: could a single edit have fixed the prompt?
+ * The baseline plus one sentence from outside the loop, scored on both halves. Claude,
+ * a much larger model, wrote it after the first run, and the loop never sees it. It
+ * answers one question: could a single edit have fixed the prompt?
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
@@ -34,5 +34,5 @@ if (process.argv[1] === import.meta.filename) {
   };
   writeFileSync("results/reference.json", `${JSON.stringify(result, null, 1)}\n`);
   const passed = (answers: Answer[]) => `${answers.filter((a) => a.verdict.pass).length}/${answers.length}`;
-  console.log(`one sentence by hand: ${passed(result.train)} on the training half, ${passed(result.heldOut)} held out`);
+  console.log(`one sentence from outside: ${passed(result.train)} on the training half, ${passed(result.heldOut)} held out`);
 }

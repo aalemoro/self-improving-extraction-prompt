@@ -1,0 +1,488 @@
+{
+ "model": "qwen2.5:7b",
+ "sentence": "Write both figures out in full in dollars: if the statement is in millions, multiply the printed number by 1,000,000, and if it is in thousands, multiply it by 1,000.",
+ "train": [
+  {
+   "id": "NVDA-2026-10-25",
+   "got": {
+    "revenue": 115800000000,
+    "net_income": 65287000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "NKE-2026-08-31",
+   "got": {
+    "revenue": 11213000000,
+    "net_income": 712000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "MMM-2026-09-30",
+   "got": {
+    "revenue": 6600000000,
+    "net_income": 1373000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "PEP-2026-09-05",
+   "got": {
+    "revenue": 25274000000,
+    "net_income": 3048000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "WEN-2026-09-27",
+   "got": {
+    "revenue": 546993000,
+    "net_income": 15093000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "LLY-2026-09-30",
+   "got": {
+    "revenue": 24400000000,
+    "net_income": 6451000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "SBUX-2026-06-28",
+   "got": {
+    "revenue": 9322700000,
+    "net_income": 1045300000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "ADBE-2026-08-28",
+   "got": {
+    "revenue": 6760000000,
+    "net_income": 1827000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "SHOP-2026-09-30",
+   "got": {
+    "revenue": 3742000000,
+    "net_income": 462000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "COST-2026-11-22",
+   "got": {
+    "revenue": 75767000000,
+    "net_income": 2514000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "TSLA-2026-09-30",
+   "got": {
+    "revenue": 28046000000,
+    "net_income": 787000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "KO-2026-10-02",
+   "got": {
+    "revenue": 13400000000,
+    "net_income": 4056000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "FDX-2026-09-30",
+   "got": {
+    "revenue": 22900000000,
+    "net_income": 290000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "RIVN-2026-09-30",
+   "got": {
+    "revenue": 2155000000,
+    "net_income": -913000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "DE-2026-08-02",
+   "got": {
+    "revenue": 12608000000,
+    "net_income": 1379000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "HD-2026-11-01",
+   "got": {
+    "revenue": 4340000000,
+    "net_income": 3713000000
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": true,
+    "pass": false
+   }
+  },
+  {
+   "id": "HSY-2026-09-27",
+   "got": {
+    "revenue": 3275510000,
+    "net_income": 580814000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "GM-2026-09-30",
+   "got": {
+    "revenue": 50000000000,
+    "net_income": 3335000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "SNAP-2026-09-30",
+   "got": {
+    "revenue": 1722000000,
+    "net_income": 56498000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "UBER-2026-09-30",
+   "got": {
+    "revenue": 14800000000,
+    "net_income": 512000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  }
+ ],
+ "heldOut": [
+  {
+   "id": "AAPL-2026-06-27",
+   "got": {
+    "revenue": 109400000000,
+    "net_income": 29789000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "UPS-2023-09-30",
+   "got": {
+    "revenue": 21100000000,
+    "net_income": 1127000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "LOW-2026-10-30",
+   "got": {
+    "revenue": 22800000000,
+    "net_income": 1673000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "PLTR-2026-09-30",
+   "got": {
+    "revenue": 2313411000,
+    "net_income": 1134441000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "CSCO-2026-10-24",
+   "got": {
+    "revenue": 18500000000,
+    "net_income": 4552000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "BA-2026-09-30",
+   "got": {
+    "revenue": 24188000000,
+    "net_income": -551000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "AMGN-2026-09-30",
+   "got": {
+    "revenue": 10365000000,
+    "net_income": 3864000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "DAL-2026-09-30",
+   "got": {
+    "revenue": 2020000000,
+    "net_income": 756000000
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": true,
+    "pass": false
+   }
+  },
+  {
+   "id": "INTC-2026-09-26",
+   "got": {
+    "revenue": 16500000000,
+    "net_income": 3520000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "PINS-2026-09-30",
+   "got": {
+    "revenue": 1173929000,
+    "net_income": 21515000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "ABNB-2026-09-30",
+   "got": {
+    "revenue": 4869000000,
+    "net_income": 1890000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "CVX-2026-09-30",
+   "got": {
+    "revenue": 65237000000,
+    "net_income": 9924000000
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": true,
+    "pass": false
+   }
+  },
+  {
+   "id": "NFLX-2026-09-30",
+   "got": {
+    "revenue": 12900000000,
+    "net_income": 3663927000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "MCD-2026-09-30",
+   "got": {
+    "revenue": 7157000000,
+    "net_income": 2486000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "CRM-2026-10-31",
+   "got": {
+    "revenue": 11630000000,
+    "net_income": 2034000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "CMG-2026-09-30",
+   "got": {
+    "revenue": 3300000000,
+    "net_income": 339874000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "LUV-2026-09-30",
+   "got": {
+    "revenue": 8422000000,
+    "net_income": 270000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "MRK-2026-09-30",
+   "got": {
+    "revenue": 18085000000,
+    "net_income": 5065000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "ETSY-2026-09-30",
+   "got": {
+    "revenue": 692469000,
+    "net_income": 113637000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "ISRG-2026-09-30",
+   "got": {
+    "revenue": 3048700000,
+    "net_income": 522800000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  }
+ ]
+}

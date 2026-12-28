@@ -25,3 +25,9 @@ export function diagnose(got: number | undefined, truth: number): string {
   if (within(-got, truth)) return "wrong sign";
   return "a different figure";
 }
+
+/** Did the model read the right digits, whatever unit it gave them in? */
+export function rightUpToUnit(got: Extraction | null, truth: Truth): boolean {
+  const read = (value: number, target: number) => [1, 1e3, 1e6, 1e9].some((unit) => within(value * unit, target));
+  return !!got && read(got.revenue, truth.revenue) && read(got.net_income, truth.netIncome);
+}

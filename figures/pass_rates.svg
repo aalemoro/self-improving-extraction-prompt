@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="'Segoe UI', 'Helvetica Neue', 'DejaVu Sans', sans-serif" font-size="14">
+<rect width="1000" height="520" fill="#ffffff"/>
+<text x="30" y="40" font-size="21" font-weight="700" fill="#1d2733">None of the model's 5 edits helped it read earnings releases</text>
+<text x="30" y="64" fill="#5c6875">Releases with revenue and net income both within 0.5% of XBRL. Model: qwen2.5:7b. Outside: one sentence written by Claude.</text>
+<text x="70" y="98" font-weight="700" fill="#1d2733">Training half, round by round (hollow: edit not kept)</text>
+<text x="742" y="98" font-weight="700" fill="#1d2733">Held-out half</text>
+<line x1="70" x2="960" y1="420" y2="420" stroke="#b8c0c9"/><text x="60" y="425" text-anchor="end" fill="#5c6875">0%</text>
+<line x1="70" x2="960" y1="345" y2="345" stroke="#e3e7ec"/><text x="60" y="350" text-anchor="end" fill="#5c6875">25%</text>
+<line x1="70" x2="960" y1="270" y2="270" stroke="#e3e7ec"/><text x="60" y="275" text-anchor="end" fill="#5c6875">50%</text>
+<line x1="70" x2="960" y1="195" y2="195" stroke="#e3e7ec"/><text x="60" y="200" text-anchor="end" fill="#5c6875">75%</text>
+<line x1="70" x2="960" y1="120" y2="120" stroke="#e3e7ec"/><text x="60" y="125" text-anchor="end" fill="#5c6875">100%</text>
+<line x1="708" x2="708" y1="86" y2="450" stroke="#ffffff" stroke-width="22"/>
+<path d="M110 405 L214 405 L318 405 L422 405 L526 405 L630 405" fill="none" stroke="#0072B2" stroke-width="2.5"/>
+<circle cx="110" cy="405" r="6" fill="#0072B2" stroke="#0072B2" stroke-width="2"/><text x="110" y="391" text-anchor="middle" fill="#0072B2" font-weight="700">1/20</text><text x="110" y="444" text-anchor="middle" fill="#5c6875">baseline</text>
+<circle cx="214" cy="420" r="6" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><text x="214" y="391" text-anchor="middle" fill="#5c6875" font-weight="400">0/20</text><text x="214" y="444" text-anchor="middle" fill="#5c6875">round 1</text>
+<circle cx="318" cy="420" r="6" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><text x="318" y="391" text-anchor="middle" fill="#5c6875" font-weight="400">0/20</text><text x="318" y="444" text-anchor="middle" fill="#5c6875">round 2</text>
+<circle cx="422" cy="420" r="6" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><text x="422" y="391" text-anchor="middle" fill="#5c6875" font-weight="400">0/20</text><text x="422" y="444" text-anchor="middle" fill="#5c6875">round 3</text>
+<circle cx="526" cy="420" r="6" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><text x="526" y="391" text-anchor="middle" fill="#5c6875" font-weight="400">0/20</text><text x="526" y="444" text-anchor="middle" fill="#5c6875">round 4</text>
+<circle cx="630" cy="420" r="6" fill="#ffffff" stroke="#8a96a3" stroke-width="2"/><text x="630" y="391" text-anchor="middle" fill="#5c6875" font-weight="400">0/20</text><text x="630" y="444" text-anchor="middle" fill="#5c6875">round 5</text>
+<rect x="750" y="360" width="54" height="60" fill="#8a96a3"/><text x="777" y="350" text-anchor="middle" font-weight="700" fill="#5c6875">4/20</text><text x="777" y="444" text-anchor="middle" fill="#5c6875">baseline</text>
+<rect x="826" y="360" width="54" height="60" fill="#0072B2"/><text x="853" y="350" text-anchor="middle" font-weight="700" fill="#0072B2">4/20</text><text x="853" y="444" text-anchor="middle" fill="#5c6875">5 rounds</text>
+<rect x="902" y="210" width="54" height="210" fill="#D55E00"/><text x="929" y="200" text-anchor="middle" font-weight="700" fill="#D55E00">14/20</text><text x="929" y="444" text-anchor="middle" fill="#5c6875">outside</text>
+<text x="30" y="498" font-size="12.5" fill="#5c6875">Source: SEC EDGAR, 8-K Exhibit 99.1 and XBRL company facts. 20 training and 20 held-out releases, temperature 0.</text>
+</svg>
