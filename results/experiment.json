@@ -1,0 +1,2056 @@
+{
+ "provider": "ollama",
+ "model": "qwen2.5:7b",
+ "characters": 6000,
+ "date": "2026-12-28",
+ "train": [
+  "NVDA-2026-10-25",
+  "NKE-2026-08-31",
+  "MMM-2026-09-30",
+  "PEP-2026-09-05",
+  "WEN-2026-09-27",
+  "LLY-2026-09-30",
+  "SBUX-2026-06-28",
+  "ADBE-2026-08-28",
+  "SHOP-2026-09-30",
+  "COST-2026-11-22",
+  "TSLA-2026-09-30",
+  "KO-2026-10-02",
+  "FDX-2026-09-30",
+  "RIVN-2026-09-30",
+  "DE-2026-08-02",
+  "HD-2026-11-01",
+  "HSY-2026-09-27",
+  "GM-2026-09-30",
+  "SNAP-2026-09-30",
+  "UBER-2026-09-30"
+ ],
+ "heldOut": [
+  "AAPL-2026-06-27",
+  "UPS-2023-09-30",
+  "LOW-2026-10-30",
+  "PLTR-2026-09-30",
+  "CSCO-2026-10-24",
+  "BA-2026-09-30",
+  "AMGN-2026-09-30",
+  "DAL-2026-09-30",
+  "INTC-2026-09-26",
+  "PINS-2026-09-30",
+  "ABNB-2026-09-30",
+  "CVX-2026-09-30",
+  "NFLX-2026-09-30",
+  "MCD-2026-09-30",
+  "CRM-2026-10-31",
+  "CMG-2026-09-30",
+  "LUV-2026-09-30",
+  "MRK-2026-09-30",
+  "ETSY-2026-09-30",
+  "ISRG-2026-09-30"
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "edit": null,
+   "decision": "baseline",
+   "passed": 1,
+   "prompt": "You read an earnings press release. Extract the company's total revenue and net income for the most recent quarter. Answer with JSON: {\"revenue\": number, \"net_income\": number}.",
+   "answers": [
+    {
+     "id": "NVDA-2026-10-25",
+     "got": {
+      "revenue": 115844,
+      "net_income": 65287
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "NKE-2026-08-31",
+     "got": {
+      "revenue": 11213,
+      "net_income": 712
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "MMM-2026-09-30",
+     "got": {
+      "revenue": 6584,
+      "net_income": 1409
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "PEP-2026-09-05",
+     "got": {
+      "revenue": 25274,
+      "net_income": 3048
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "WEN-2026-09-27",
+     "got": {
+      "revenue": 546993000,
+      "net_income": 15093000
+     },
+     "verdict": {
+      "revenue": true,
+      "netIncome": true,
+      "pass": true
+     }
+    },
+    {
+     "id": "LLY-2026-09-30",
+     "got": {
+      "revenue": 24397,
+      "net_income": 6451
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SBUX-2026-06-28",
+     "got": {
+      "revenue": 9322.7,
+      "net_income": 1045.3
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "ADBE-2026-08-28",
+     "got": {
+      "revenue": 6760,
+      "net_income": 1827
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SHOP-2026-09-30",
+     "got": {
+      "revenue": 3742,
+      "net_income": 462
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "COST-2026-11-22",
+     "got": {
+      "revenue": 75767,
+      "net_income": 2514
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "TSLA-2026-09-30",
+     "got": {
+      "revenue": 20560,
+      "net_income": 787
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "KO-2026-10-02",
+     "got": {
+      "revenue": 13400,
+      "net_income": 4009000000
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": true,
+      "pass": false
+     }
+    },
+    {
+     "id": "FDX-2026-09-30",
+     "got": {
+      "revenue": 22900,
+      "net_income": 290000
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "RIVN-2026-09-30",
+     "got": {
+      "revenue": 2155,
+      "net_income": -913
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "DE-2026-08-02",
+     "got": {
+      "revenue": 12608,
+      "net_income": 1379
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "HD-2026-11-01",
+     "got": {
+      "revenue": 43398,
+      "net_income": 3713
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "HSY-2026-09-27",
+     "got": {
+      "revenue": 3275510,
+      "net_income": 580814
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "GM-2026-09-30",
+     "got": {
+      "revenue": 50000,
+      "net_income": 3305000000
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SNAP-2026-09-30",
+     "got": {
+      "revenue": 1722,
+      "net_income": 56
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "UBER-2026-09-30",
+     "got": {
+      "revenue": 14800,
+      "net_income": 512000
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "edit": {
+    "diagnosis": "The model is interpreting the figures as in thousands instead of millions. The issue is likely due to the model not correctly identifying the scale of the numbers.",
+    "replaces": "",
+    "sentence": "Ensure the extracted revenue and net income are in US dollars and in millions, not thousands."
+   },
+   "decision": "dropped",
+   "reason": "0 passed, against 1",
+   "passed": 0,
+   "prompt": "You read an earnings press release. Extract the company's total revenue and net income for the most recent quarter. Answer with JSON: {\"revenue\": number, \"net_income\": number}.\nEnsure the extracted revenue and net income are in US dollars and in millions, not thousands.",
+   "answers": [
+    {
+     "id": "NVDA-2026-10-25",
+     "got": {
+      "revenue": 115800,
+      "net_income": 65287
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "NKE-2026-08-31",
+     "got": {
+      "revenue": 11213,
+      "net_income": 712
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "MMM-2026-09-30",
+     "got": {
+      "revenue": 6600,
+      "net_income": 1373
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "PEP-2026-09-05",
+     "got": {
+      "revenue": 25274,
+      "net_income": 3048
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "WEN-2026-09-27",
+     "got": {
+      "revenue": 546993,
+      "net_income": 15093
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "LLY-2026-09-30",
+     "got": {
+      "revenue": 24397,
+      "net_income": 6451
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SBUX-2026-06-28",
+     "got": {
+      "revenue": 9322.7,
+      "net_income": 1045.3
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "ADBE-2026-08-28",
+     "got": {
+      "revenue": 6760,
+      "net_income": 1827
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SHOP-2026-09-30",
+     "got": {
+      "revenue": 3742,
+      "net_income": 462
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "COST-2026-11-22",
+     "got": {
+      "revenue": 75767,
+      "net_income": 2514
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "TSLA-2026-09-30",
+     "got": {
+      "revenue": 20560,
+      "net_income": 787
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "KO-2026-10-02",
+     "got": {
+      "revenue": 13400,
+      "net_income": 4009
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "FDX-2026-09-30",
+     "got": {
+      "revenue": 22900,
+      "net_income": 290000
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "RIVN-2026-09-30",
+     "got": {
+      "revenue": 2155,
+      "net_income": -913
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "DE-2026-08-02",
+     "got": {
+      "revenue": 12608,
+      "net_income": 1379
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "HD-2026-11-01",
+     "got": {
+      "revenue": 43400,
+      "net_income": 3713
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "HSY-2026-09-27",
+     "got": {
+      "revenue": 3275.5,
+      "net_income": 580.814
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "GM-2026-09-30",
+     "got": {
+      "revenue": 50000,
+      "net_income": 3300
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SNAP-2026-09-30",
+     "got": {
+      "revenue": 1722,
+      "net_income": 56
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "UBER-2026-09-30",
+     "got": {
+      "revenue": 14867,
+      "net_income": 512
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "edit": {
+    "diagnosis": "The model is interpreting the figures as in thousands instead of millions. The issue is not with the unit being in millions, but rather the scale factor being 1,000,000 instead of 1,000,0000 (i.e., 1 million).",
+    "replaces": "",
+    "sentence": "Ensure the extracted revenue and net income are in US dollars and in millions, not thousands."
+   },
+   "decision": "dropped",
+   "reason": "0 passed, against 1",
+   "passed": 0,
+   "prompt": "You read an earnings press release. Extract the company's total revenue and net income for the most recent quarter. Answer with JSON: {\"revenue\": number, \"net_income\": number}.\nEnsure the extracted revenue and net income are in US dollars and in millions, not thousands.",
+   "answers": [
+    {
+     "id": "NVDA-2026-10-25",
+     "got": {
+      "revenue": 115800,
+      "net_income": 65287
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "NKE-2026-08-31",
+     "got": {
+      "revenue": 11213,
+      "net_income": 712
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "MMM-2026-09-30",
+     "got": {
+      "revenue": 6600,
+      "net_income": 1373
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "PEP-2026-09-05",
+     "got": {
+      "revenue": 25274,
+      "net_income": 3048
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "WEN-2026-09-27",
+     "got": {
+      "revenue": 546993,
+      "net_income": 15093
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "LLY-2026-09-30",
+     "got": {
+      "revenue": 24397,
+      "net_income": 6451
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SBUX-2026-06-28",
+     "got": {
+      "revenue": 9322.7,
+      "net_income": 1045.3
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "ADBE-2026-08-28",
+     "got": {
+      "revenue": 6760,
+      "net_income": 1827
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SHOP-2026-09-30",
+     "got": {
+      "revenue": 3742,
+      "net_income": 462
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "COST-2026-11-22",
+     "got": {
+      "revenue": 75767,
+      "net_income": 2514
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "TSLA-2026-09-30",
+     "got": {
+      "revenue": 20560,
+      "net_income": 787
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "KO-2026-10-02",
+     "got": {
+      "revenue": 13400,
+      "net_income": 4009
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "FDX-2026-09-30",
+     "got": {
+      "revenue": 22900,
+      "net_income": 290000
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "RIVN-2026-09-30",
+     "got": {
+      "revenue": 2155,
+      "net_income": -913
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "DE-2026-08-02",
+     "got": {
+      "revenue": 12608,
+      "net_income": 1379
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "HD-2026-11-01",
+     "got": {
+      "revenue": 43400,
+      "net_income": 3713
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "HSY-2026-09-27",
+     "got": {
+      "revenue": 3275.5,
+      "net_income": 580.814
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "GM-2026-09-30",
+     "got": {
+      "revenue": 50000,
+      "net_income": 3300
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SNAP-2026-09-30",
+     "got": {
+      "revenue": 1722,
+      "net_income": 56
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "UBER-2026-09-30",
+     "got": {
+      "revenue": 14867,
+      "net_income": 512
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "edit": {
+    "diagnosis": "The model is interpreting the figures as in thousands instead of millions. The issue is not with the unit being in millions, but with the scale being off by a factor of 1,000,000. The correct approach is to ensure the model returns the figures in US dollars and in millions, not thousands.",
+    "replaces": "Answer with JSON: {\"revenue\": number, \"net_income\": number}.",
+    "sentence": "Return the revenue and net income in US dollars and in millions, not thousands."
+   },
+   "decision": "dropped",
+   "reason": "0 passed, against 1",
+   "passed": 0,
+   "prompt": "You read an earnings press release. Extract the company's total revenue and net income for the most recent quarter. Return the revenue and net income in US dollars and in millions, not thousands.",
+   "answers": [
+    {
+     "id": "NVDA-2026-10-25",
+     "got": {
+      "revenue": 115800,
+      "net_income": 65287
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "NKE-2026-08-31",
+     "got": {
+      "revenue": 11213,
+      "net_income": 712
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "MMM-2026-09-30",
+     "got": {
+      "revenue": 6600,
+      "net_income": 1373
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "PEP-2026-09-05",
+     "got": {
+      "revenue": 25274,
+      "net_income": 3048
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "WEN-2026-09-27",
+     "got": {
+      "revenue": 546.993,
+      "net_income": 15.093
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "LLY-2026-09-30",
+     "got": {
+      "revenue": 24397,
+      "net_income": 6451
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SBUX-2026-06-28",
+     "got": {
+      "revenue": 9322.7,
+      "net_income": 1045.3
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "ADBE-2026-08-28",
+     "got": {
+      "revenue": 6760,
+      "net_income": 1827
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SHOP-2026-09-30",
+     "got": {
+      "revenue": 3742,
+      "net_income": 462
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "COST-2026-11-22",
+     "got": {
+      "revenue": 75767,
+      "net_income": 2514
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "TSLA-2026-09-30",
+     "got": {
+      "revenue": 28,
+      "net_income": 7.87
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "KO-2026-10-02",
+     "got": {
+      "revenue": 13400,
+      "net_income": 4009
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "FDX-2026-09-30",
+     "got": {
+      "revenue": 22900,
+      "net_income": 290
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "RIVN-2026-09-30",
+     "got": {
+      "revenue": 2155,
+      "net_income": -913
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "DE-2026-08-02",
+     "got": {
+      "revenue": 12608,
+      "net_income": 1379
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "HD-2026-11-01",
+     "got": {
+      "revenue": 43400,
+      "net_income": 3713
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "HSY-2026-09-27",
+     "got": {
+      "revenue": 3275.5,
+      "net_income": 580.814
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "GM-2026-09-30",
+     "got": {
+      "revenue": 50000,
+      "net_income": 3300
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SNAP-2026-09-30",
+     "got": {
+      "revenue": 1722,
+      "net_income": 56
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "UBER-2026-09-30",
+     "got": {
+      "revenue": 14800,
+      "net_income": 512
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "edit": {
+    "diagnosis": "The model is interpreting the figures as in thousands instead of millions. The issue lies in the unit of measurement not being correctly applied.",
+    "replaces": "",
+    "sentence": "Ensure the extracted revenue and net income are in US dollars and in millions, not thousands."
+   },
+   "decision": "dropped",
+   "reason": "0 passed, against 1",
+   "passed": 0,
+   "prompt": "You read an earnings press release. Extract the company's total revenue and net income for the most recent quarter. Answer with JSON: {\"revenue\": number, \"net_income\": number}.\nEnsure the extracted revenue and net income are in US dollars and in millions, not thousands.",
+   "answers": [
+    {
+     "id": "NVDA-2026-10-25",
+     "got": {
+      "revenue": 115800,
+      "net_income": 65287
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "NKE-2026-08-31",
+     "got": {
+      "revenue": 11213,
+      "net_income": 712
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "MMM-2026-09-30",
+     "got": {
+      "revenue": 6600,
+      "net_income": 1373
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "PEP-2026-09-05",
+     "got": {
+      "revenue": 25274,
+      "net_income": 3048
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "WEN-2026-09-27",
+     "got": {
+      "revenue": 546993,
+      "net_income": 15093
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "LLY-2026-09-30",
+     "got": {
+      "revenue": 24397,
+      "net_income": 6451
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SBUX-2026-06-28",
+     "got": {
+      "revenue": 9322.7,
+      "net_income": 1045.3
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "ADBE-2026-08-28",
+     "got": {
+      "revenue": 6760,
+      "net_income": 1827
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SHOP-2026-09-30",
+     "got": {
+      "revenue": 3742,
+      "net_income": 462
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "COST-2026-11-22",
+     "got": {
+      "revenue": 75767,
+      "net_income": 2514
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "TSLA-2026-09-30",
+     "got": {
+      "revenue": 20560,
+      "net_income": 787
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "KO-2026-10-02",
+     "got": {
+      "revenue": 13400,
+      "net_income": 4009
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "FDX-2026-09-30",
+     "got": {
+      "revenue": 22900,
+      "net_income": 290000
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "RIVN-2026-09-30",
+     "got": {
+      "revenue": 2155,
+      "net_income": -913
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "DE-2026-08-02",
+     "got": {
+      "revenue": 12608,
+      "net_income": 1379
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "HD-2026-11-01",
+     "got": {
+      "revenue": 43400,
+      "net_income": 3713
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "HSY-2026-09-27",
+     "got": {
+      "revenue": 3275.5,
+      "net_income": 580.814
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "GM-2026-09-30",
+     "got": {
+      "revenue": 50000,
+      "net_income": 3300
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SNAP-2026-09-30",
+     "got": {
+      "revenue": 1722,
+      "net_income": 56
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "UBER-2026-09-30",
+     "got": {
+      "revenue": 14867,
+      "net_income": 512
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "edit": {
+    "diagnosis": "The model is interpreting the figures as in thousands instead of millions. The issue is not with the unit itself but with the scale factor.",
+    "replaces": "",
+    "sentence": "Ensure the extracted revenue and net income are in US dollars and in millions, not thousands."
+   },
+   "decision": "dropped",
+   "reason": "0 passed, against 1",
+   "passed": 0,
+   "prompt": "You read an earnings press release. Extract the company's total revenue and net income for the most recent quarter. Answer with JSON: {\"revenue\": number, \"net_income\": number}.\nEnsure the extracted revenue and net income are in US dollars and in millions, not thousands.",
+   "answers": [
+    {
+     "id": "NVDA-2026-10-25",
+     "got": {
+      "revenue": 115800,
+      "net_income": 65287
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "NKE-2026-08-31",
+     "got": {
+      "revenue": 11213,
+      "net_income": 712
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "MMM-2026-09-30",
+     "got": {
+      "revenue": 6600,
+      "net_income": 1373
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "PEP-2026-09-05",
+     "got": {
+      "revenue": 25274,
+      "net_income": 3048
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "WEN-2026-09-27",
+     "got": {
+      "revenue": 546993,
+      "net_income": 15093
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "LLY-2026-09-30",
+     "got": {
+      "revenue": 24397,
+      "net_income": 6451
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SBUX-2026-06-28",
+     "got": {
+      "revenue": 9322.7,
+      "net_income": 1045.3
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "ADBE-2026-08-28",
+     "got": {
+      "revenue": 6760,
+      "net_income": 1827
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SHOP-2026-09-30",
+     "got": {
+      "revenue": 3742,
+      "net_income": 462
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "COST-2026-11-22",
+     "got": {
+      "revenue": 75767,
+      "net_income": 2514
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "TSLA-2026-09-30",
+     "got": {
+      "revenue": 20560,
+      "net_income": 787
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "KO-2026-10-02",
+     "got": {
+      "revenue": 13400,
+      "net_income": 4009
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "FDX-2026-09-30",
+     "got": {
+      "revenue": 22900,
+      "net_income": 290000
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "RIVN-2026-09-30",
+     "got": {
+      "revenue": 2155,
+      "net_income": -913
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "DE-2026-08-02",
+     "got": {
+      "revenue": 12608,
+      "net_income": 1379
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "HD-2026-11-01",
+     "got": {
+      "revenue": 43400,
+      "net_income": 3713
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "HSY-2026-09-27",
+     "got": {
+      "revenue": 3275.5,
+      "net_income": 580.814
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "GM-2026-09-30",
+     "got": {
+      "revenue": 50000,
+      "net_income": 3300
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "SNAP-2026-09-30",
+     "got": {
+      "revenue": 1722,
+      "net_income": 56
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    },
+    {
+     "id": "UBER-2026-09-30",
+     "got": {
+      "revenue": 14867,
+      "net_income": 512
+     },
+     "verdict": {
+      "revenue": false,
+      "netIncome": false,
+      "pass": false
+     }
+    }
+   ]
+  }
+ ],
+ "final": "You read an earnings press release. Extract the company's total revenue and net income for the most recent quarter. Answer with JSON: {\"revenue\": number, \"net_income\": number}.",
+ "heldOutBaseline": [
+  {
+   "id": "AAPL-2026-06-27",
+   "got": {
+    "revenue": 109417,
+    "net_income": 29789
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "UPS-2023-09-30",
+   "got": {
+    "revenue": 21100000000,
+    "net_income": 1127000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "LOW-2026-10-30",
+   "got": {
+    "revenue": 22800,
+    "net_income": 1673
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "PLTR-2026-09-30",
+   "got": {
+    "revenue": 2313411,
+    "net_income": 1134441
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "CSCO-2026-10-24",
+   "got": {
+    "revenue": 18500,
+    "net_income": 4552
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "BA-2026-09-30",
+   "got": {
+    "revenue": 24188,
+    "net_income": -116
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "AMGN-2026-09-30",
+   "got": {
+    "revenue": 10365,
+    "net_income": 3864
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "DAL-2026-09-30",
+   "got": {
+    "revenue": 20186,
+    "net_income": 756
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "INTC-2026-09-26",
+   "got": {
+    "revenue": 16500,
+    "net_income": 3320
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "PINS-2026-09-30",
+   "got": {
+    "revenue": 1173929,
+    "net_income": 21515
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "ABNB-2026-09-30",
+   "got": {
+    "revenue": 4869,
+    "net_income": 1890
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "CVX-2026-09-30",
+   "got": {
+    "revenue": 65237,
+    "net_income": 9924
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "NFLX-2026-09-30",
+   "got": {
+    "revenue": 12900000000,
+    "net_income": 3663927000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "MCD-2026-09-30",
+   "got": {
+    "revenue": 7157,
+    "net_income": 2486
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "CRM-2026-10-31",
+   "got": {
+    "revenue": 11630,
+    "net_income": 2034
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "CMG-2026-09-30",
+   "got": {
+    "revenue": 3293162000,
+    "net_income": 339874000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "LUV-2026-09-30",
+   "got": {
+    "revenue": 8422,
+    "net_income": 270
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "MRK-2026-09-30",
+   "got": {
+    "revenue": 18100000000,
+    "net_income": 5065000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "ETSY-2026-09-30",
+   "got": {
+    "revenue": 692469,
+    "net_income": 113637
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "ISRG-2026-09-30",
+   "got": {
+    "revenue": 3048.7,
+    "net_income": 522.8
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  }
+ ],
+ "heldOutFinal": [
+  {
+   "id": "AAPL-2026-06-27",
+   "got": {
+    "revenue": 109417,
+    "net_income": 29789
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "UPS-2023-09-30",
+   "got": {
+    "revenue": 21100000000,
+    "net_income": 1127000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "LOW-2026-10-30",
+   "got": {
+    "revenue": 22800,
+    "net_income": 1673
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "PLTR-2026-09-30",
+   "got": {
+    "revenue": 2313411,
+    "net_income": 1134441
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "CSCO-2026-10-24",
+   "got": {
+    "revenue": 18500,
+    "net_income": 4552
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "BA-2026-09-30",
+   "got": {
+    "revenue": 24188,
+    "net_income": -116
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "AMGN-2026-09-30",
+   "got": {
+    "revenue": 10365,
+    "net_income": 3864
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "DAL-2026-09-30",
+   "got": {
+    "revenue": 20186,
+    "net_income": 756
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "INTC-2026-09-26",
+   "got": {
+    "revenue": 16500,
+    "net_income": 3320
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "PINS-2026-09-30",
+   "got": {
+    "revenue": 1173929,
+    "net_income": 21515
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "ABNB-2026-09-30",
+   "got": {
+    "revenue": 4869,
+    "net_income": 1890
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "CVX-2026-09-30",
+   "got": {
+    "revenue": 65237,
+    "net_income": 9924
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "NFLX-2026-09-30",
+   "got": {
+    "revenue": 12900000000,
+    "net_income": 3663927000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "MCD-2026-09-30",
+   "got": {
+    "revenue": 7157,
+    "net_income": 2486
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "CRM-2026-10-31",
+   "got": {
+    "revenue": 11630,
+    "net_income": 2034
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "CMG-2026-09-30",
+   "got": {
+    "revenue": 3293162000,
+    "net_income": 339874000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "LUV-2026-09-30",
+   "got": {
+    "revenue": 8422,
+    "net_income": 270
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "MRK-2026-09-30",
+   "got": {
+    "revenue": 18100000000,
+    "net_income": 5065000000
+   },
+   "verdict": {
+    "revenue": true,
+    "netIncome": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "ETSY-2026-09-30",
+   "got": {
+    "revenue": 692469,
+    "net_income": 113637
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  },
+  {
+   "id": "ISRG-2026-09-30",
+   "got": {
+    "revenue": 3048.7,
+    "net_income": 522.8
+   },
+   "verdict": {
+    "revenue": false,
+    "netIncome": false,
+    "pass": false
+   }
+  }
+ ]
+}
