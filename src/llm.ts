@@ -6,13 +6,14 @@
  * ollama:    an open model on this machine, no key, temperature 0, fixed seed.
  */
 import { setTimeout as sleep } from "node:timers/promises";
-import { Agent } from "undici";
+import { Agent, fetch } from "undici";
 
 export type Provider = "anthropic" | "ollama";
 export type Ask = (system: string, user: string, schema: object) => Promise<unknown>;
 
 export const DEFAULT_MODEL: Record<Provider, string> = { anthropic: "claude-haiku-4-5", ollama: "qwen2.5:7b" };
 const ACCEPTS_TEMPERATURE = ["claude-haiku-4-5", "claude-sonnet-4-5", "claude-sonnet-4-6"];
+// Node's own fetch gives up after five minutes without an answer; a CPU can need longer.
 const patient = new Agent({ headersTimeout: 1_800_000, bodyTimeout: 1_800_000 });
 
 export function requestBody(provider: Provider, model: string, system: string, user: string, schema: object): object {
@@ -37,8 +38,8 @@ async function post(url: string, headers: Record<string, string>, body: object):
       method: "POST",
       headers: { "content-type": "application/json", ...headers },
       body: JSON.stringify(body),
-      ...(url.startsWith("http://") ? { dispatcher: patient } : {}),
-    } as RequestInit);
+      dispatcher: patient,
+    });
     if (response.ok) return response.json();
     const problem = `HTTP ${response.status}: ${(await response.text()).slice(0, 300)}`;
     if (attempt === 6 || ![408, 409, 429, 500, 502, 503, 504, 529].includes(response.status)) throw new Error(problem);

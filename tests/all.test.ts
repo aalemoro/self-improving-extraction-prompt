@@ -1,7 +1,9 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { describe, expect, it } from "vitest";
 import { isPrinted, plainText, quarterly } from "../src/dataset.ts";
 import { excerpt } from "../src/excerpt.ts";
-import { requestBody } from "../src/llm.ts";
+import { client, requestBody } from "../src/llm.ts";
 import { describeFailures, evaluate, improve } from "../src/loop.ts";
 import { applyEdit, BASELINE, leaks } from "../src/prompts.ts";
 import { diagnose, judge } from "../src/score.ts";
@@ -105,5 +107,28 @@ describe("the loop", () => {
   it("counts an answer that is not JSON as wrong", async () => {
     const broken = async () => { throw new SyntaxError("not JSON"); };
     expect((await evaluate(broken, BASELINE, train, 6000)).map((a) => a.verdict.pass)).toEqual([false, false]);
+  });
+});
+
+describe("the local model", () => {
+  it("is asked over a real connection, with the schema and temperature 0", async () => {
+    let body: any;
+    const server = createServer((request, response) => {
+      let text = "";
+      request.on("data", (chunk) => (text += chunk)).on("end", () => {
+        body = JSON.parse(text);
+        response.end(JSON.stringify({ message: { content: '{"revenue": 1, "net_income": 2}' } }));
+      });
+    });
+    await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+    process.env.OLLAMA_HOST = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    try {
+      expect(await client("ollama", "some-model")("system", "user", { type: "object" })).toEqual({ revenue: 1, net_income: 2 });
+      expect(body).toMatchObject({ model: "some-model", format: { type: "object" }, options: { temperature: 0 } });
+    } finally {
+      delete process.env.OLLAMA_HOST;
+      server.closeAllConnections();
+      server.close();
+    }
   });
 });
