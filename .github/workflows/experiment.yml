@@ -1,0 +1,44 @@
+name: experiment
+# The whole experiment on GitHub's machines. With provider "ollama" it needs no key;
+# with "anthropic" it reads the repository secret ANTHROPIC_API_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      provider: {type: choice, options: [ollama, anthropic], default: ollama}
+      model: {description: "Model name; empty = the default of the provider", default: ""}
+      limit: {description: "Releases per half, to try it out; empty = 20", default: ""}
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PROVIDER: ${{ inputs.provider }}
+      MODEL: ${{ inputs.model || (inputs.provider == 'ollama' && 'qwen2.5:7b' || 'claude-haiku-4-5') }}
+      LIMIT: ${{ inputs.limit }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - run: npm run data
+      - name: Start the local model
+        if: inputs.provider == 'ollama'
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          for i in $(seq 30); do curl -fs http://127.0.0.1:11434/api/version && break; sleep 1; done
+          for i in 1 2 3; do ollama pull "$MODEL" > /dev/null 2>&1 && break; sleep 20; done
+          ollama list
+      - run: npm run loop -- --provider "$PROVIDER" --model "$MODEL" ${LIMIT:+--limit "$LIMIT"}
+      - run: npm run report
+      - uses: actions/upload-artifact@v7
+        with: {name: results, path: results}
+      - name: Print the results file (gzip, base64)
+        run: |
+          echo "sha256 $(sha256sum < results/experiment.json)"
+          echo "-----BEGIN RESULTS-----"
+          gzip -9c results/experiment.json | base64 -w 120
+          echo "-----END RESULTS-----"
