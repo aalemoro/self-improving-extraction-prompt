@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { describe, expect, it } from "vitest";
@@ -6,7 +7,8 @@ import { excerpt } from "../src/excerpt.ts";
 import { client, requestBody } from "../src/llm.ts";
 import { describeFailures, evaluate, improve } from "../src/loop.ts";
 import { applyEdit, BASELINE, leaks } from "../src/prompts.ts";
-import { diagnose, judge } from "../src/score.ts";
+import { diagnose, judge, rightUpToUnit } from "../src/score.ts";
+import { promptTable, type Truths } from "../src/report.ts";
 import { split } from "../src/split.ts";
 
 const release = (id: string, revenue: number, netIncome: number) => ({
@@ -20,6 +22,11 @@ describe("scoring", () => {
     expect(judge({ revenue: 1005e6, net_income: -50.2e6 }, truth).pass).toBe(true);
     expect(judge({ revenue: 1005.1e6, net_income: -50e6 }, truth)).toEqual({ revenue: false, netIncome: true, pass: false });
     expect(judge(null, truth).pass).toBe(false);
+  });
+  it("can ignore the unit, but not a wrong figure", () => {
+    const truth = { revenue: 115_844e6, netIncome: 65_287e6 };
+    expect(rightUpToUnit({ revenue: 115_844, net_income: 65_287 }, truth)).toBe(true);
+    expect(rightUpToUnit({ revenue: 115_844, net_income: 66_000 }, truth)).toBe(false);
   });
   it("names the kind of mistake", () => {
     expect(diagnose(12_345, 12_345e3)).toContain("1,000 times too small");
@@ -130,5 +137,25 @@ describe("the local model", () => {
       server.closeAllConnections();
       server.close();
     }
+  });
+});
+
+describe("the README", () => {
+  const read = (path: string) => readFileSync(path, "utf8");
+  const readme = read("README.md");
+  const experiment = JSON.parse(read("results/experiment.json"));
+  const reference = JSON.parse(read("results/reference.json"));
+  const truths: Truths = new Map(JSON.parse(read("results/sample.json")).map((r: any) => [r.id, r]));
+  it("shows the tables that the results give", () => {
+    expect(readme).toContain(promptTable(experiment, truths, reference));
+    for (const r of experiment.rounds) expect(readme).toContain(`| ${r.round} | ${r.decision} | ${r.passed}/20 |`);
+    expect(readme).toContain(reference.sentence);
+  });
+  it("describes the edits as they were", () => {
+    const edits = experiment.rounds.slice(1).map((r: any) => r.edit.sentence);
+    expect(edits.every((s: string) => s.includes("in millions, not thousands"))).toBe(true);
+    expect(new Set(edits).size).toBe(2);
+    const right = [...experiment.rounds[0].answers, ...experiment.heldOutBaseline].filter((a) => rightUpToUnit(a.got, truths.get(a.id)!));
+    expect(readme).toContain(`right on ${right.length} of the 40`);
   });
 });
