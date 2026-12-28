@@ -11,6 +11,7 @@
   "scripts": {
     "data": "tsx src/dataset.ts",
     "loop": "tsx src/loop.ts",
+    "reference": "tsx src/reference.ts",
     "report": "tsx src/report.ts",
     "check": "tsc --noEmit",
     "test": "vitest run"

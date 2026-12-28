@@ -4,6 +4,7 @@ name: experiment
 on:
   workflow_dispatch:
     inputs:
+      task: {type: choice, options: [loop, reference], default: loop}
       provider: {type: choice, options: [ollama, anthropic], default: ollama}
       model: {description: "Model name; empty = the default of the provider", default: ""}
       limit: {description: "Releases per half, to try it out; empty = 20", default: ""}
@@ -34,13 +35,17 @@ jobs:
           for i in $(seq 60); do curl -fs http://127.0.0.1:11434/api/version && break; sleep 1; done
           for i in 1 2 3; do ollama pull "$MODEL" > /dev/null 2>&1 && break; sleep 20; done
           ollama show "$MODEL"
-      - run: npm run loop -- --provider "$PROVIDER" --model "$MODEL" ${LIMIT:+--limit "$LIMIT"}
-      - run: npm run report
+      - if: inputs.task == 'loop'
+        run: npm run loop -- --provider "$PROVIDER" --model "$MODEL" ${LIMIT:+--limit "$LIMIT"}
+      - if: inputs.task == 'reference'
+        run: npm run reference -- --provider "$PROVIDER" --model "$MODEL"
       - uses: actions/upload-artifact@v7
         with: {name: results, path: results}
       - name: Print the results file (gzip, base64)
+        env:
+          FILE: results/${{ inputs.task == 'loop' && 'experiment' || 'reference' }}.json
         run: |
-          echo "sha256 $(sha256sum < results/experiment.json)"
+          echo "sha256 $(sha256sum < "$FILE")"
           echo "-----BEGIN RESULTS-----"
-          gzip -9c results/experiment.json | base64 -w 120
+          gzip -9c "$FILE" | base64 -w 120
           echo "-----END RESULTS-----"
